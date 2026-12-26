@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SHICO PUZZLE - أعرف بلدك</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --nile-dark: #071324;
+      --nile-mid: #0f2544;
+      --nile-light: #1a3b66;
+      --gold-1: #f4d06f;
+      --gold-2: #d4af37;
+      --gold-3: #b0851f;
+      --cream: #fdf5e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at 50% 20%, #1c3d6e 0%, #0b1e38 45%, #06101f 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-logo {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Egyptian subtle geometric background pattern */
+    .egypt-pattern {
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px, 64px 64px, 64px 64px;
+    }
+
+    /* Gold gradient text */
+    .gold-text {
+      background: linear-gradient(135deg, #fff1b8 0%, #f4c430 35%, #d4af37 65%, #a87917 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(212, 175, 55, 0.35));
+    }
+
+    /* Gold bordered card */
+    .gold-card {
+      background: linear-gradient(160deg, rgba(16, 37, 68, 0.92) 0%, rgba(8, 20, 38, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 241, 184, 0.15);
+    }
+
+    /* Decorative Egyptian trim */
+    .egypt-trim {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        #d4af37 0px,
+        #d4af37 16px,
+        #1a3b66 16px,
+        #1a3b66 24px,
+        #f4c430 24px,
+        #f4c430 40px,
+        #0b1e38 40px,
+        #0b1e38 48px
+      );
+      opacity: 0.9;
+    }
+
+    /* Primary gold button */
+    .btn-gold {
+      background: linear-gradient(135deg, #f8da7c 0%, #d4af37 55%, #b5891c 100%);
+      color: #0b192c;
+      font-weight: 800;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.5);
+      filter: brightness(1.06);
+    }
+    .btn-gold:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Secondary glass button */
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--cream);
+      transition: all 0.2s ease;
+    }
+    .btn-glass:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: rgba(244, 196, 48, 0.7);
+    }
+
+    /* Floating animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-2deg); }
+    }
+    .float-1 { animation: floatSlow 6s ease-in-out infinite; }
+    .float-2 { animation: floatReverse 7.5s ease-in-out infinite; }
+    .float-3 { animation: floatSlow 8.2s ease-in-out infinite 0.5s; }
+    .float-4 { animation: floatReverse 6.8s ease-in-out infinite 1s; }
+    .float-5 { animation: floatSlow 7.1s ease-in-out infinite 1.2s; }
+
+    /* Silhouette badge on main menu */
+    .silhouette-badge {
+      background: rgba(15, 37, 68, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Puzzle Grid & Tiles */
+    .puzzle-grid {
+      display: grid;
+      direction: ltr;
+      gap: 0px;
+      background: rgba(4, 11, 22, 0.88);
+      padding: 6px;
+      border-radius: 16px;
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(212, 175, 55, 0.12);
+      position: relative;
+      width: 100%;
+      max-width: 660px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto;
+    }
+
+    .puzzle-tile {
+      position: relative;
+      border-radius: 0px;
+      overflow: hidden;
+      cursor: grab;
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease, border-color 0.2s ease;
+      border: 2px solid rgba(11, 30, 56, 0.85);
+      box-sizing: border-box;
+      background-repeat: no-repeat;
+      touch-action: none;
+    }
+    .puzzle-tile:active { cursor: grabbing; }
+    .puzzle-tile.selected {
+      transform: scale(0.94);
+      border: 2.5px solid #f4c430 !important;
+      box-shadow: 0 0 0 3px rgba(244, 196, 48, 0.45), 0 8px 20px rgba(0, 0, 0, 0.5);
+      z-index: 20;
+    }
+    .puzzle-tile.correct {
+      border-color: rgba(244, 196, 48, 0.45);
+    }
+    /* Seamless merge when adjacent pieces are both in their correct slots */
+    .puzzle-tile.merge-top { border-top-width: 0px !important; }
+    .puzzle-tile.merge-bottom { border-bottom-width: 0px !important; }
+    .puzzle-tile.merge-left { border-left-width: 0px !important; }
+    .puzzle-tile.merge-right { border-right-width: 0px !important; }
+    .puzzle-tile.just-correct {
+      animation: snapGlow 0.55s ease-out;
+    }
+    @keyframes snapGlow {
+      0% { transform: scale(1.04); box-shadow: 0 0 25px rgba(244, 196, 48, 0.95); z-index: 15; }
+      100% { transform: scale(1); box-shadow: 0 0 0 rgba(244, 196, 48, 0); }
+    }
+    .puzzle-tile.drag-over {
+      border: 2.5px dashed #f4c430;
+      filter: brightness(1.18);
+    }
+
+    /* Hint overlay inside grid */
+    #hint-overlay {
+      position: absolute;
+      inset: 6px;
+      border-radius: 10px;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      z-index: 30;
+      box-shadow: inset 0 0 0 2px rgba(244, 196, 48, 0.85);
+    }
+    #hint-overlay.visible { opacity: 0.94; }
+
+    /* Stage modal cards */
+    .stage-card.locked {
+      opacity: 0.58;
+      filter: grayscale(0.7);
+      cursor: not-allowed;
+    }
+    .stage-card.unlocked {
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stage-card.unlocked:hover {
+      transform: translateY(-3px);
+      border-color: rgba(244, 196, 48, 0.85);
+      box-shadow: 0 12px 24px rgba(212, 175, 55, 0.22);
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #071324; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 999px; }
+  </style>
+</head>
+<body class="egypt-pattern flex flex-col">
+
+  <!-- Confetti Celebration Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Music / Sound Toggle Button (Top Corner) -->
+  <button id="sound-toggle" aria-label="كتم أو تشغيل الصوت والموسيقى"
+    class="fixed top-4 left-4 z-50 w-11 h-11 rounded-full btn-glass flex items-center justify-center shadow-lg cursor-pointer"
+    title="كتم / تشغيل الصوت والموسيقى">
+    <svg id="icon-sound-on" class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+    </svg>
+    <svg id="icon-sound-off" class="w-5 h-5 text-slate-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+      <line x1="23" y1="9" x2="17" y2="15"/>
+      <line x1="17" y1="9" x2="23" y2="15"/>
+    </svg>
+  </button>
+
+  <!-- ============================
+       1. MAIN MENU SCREEN
+       ============================ -->
+  <main id="menu-screen" class="relative flex-1 flex flex-col items-center justify-center min-h-screen px-4 py-10 overflow-hidden">
+    <div class="egypt-trim fixed top-0 left-0 right-0 z-40"></div>
+
+    <!-- Floating Egyptian Landmark Silhouettes around the logo -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="absolute top-12 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl"></div>
+
+      <!-- Pyramids Silhouette (Top Right) -->
+      <div class="hidden sm:flex flex-col items-center absolute top-14 right-8 md:right-16 float-1 opacity-85">
+        <div class="silhouette-badge p-3 rounded-2xl">
+          <svg class="w-20 h-14 text-amber-300" viewBox="0 0 120 75" fill="currentColor">
+            <polygon points="10,68 45,14 80,68" opacity="0.95"/>
+            <polygon points="45,14 80,68 45,68" fill="#a87917" opacity="0.8"/>
+            <polygon points="52,68 78,28 104,68" opacity="0.88"/>
+            <polygon points="78,28 104,68 78,68" fill="#a87917" opacity="0.7"/>
+          </svg>
+        </div>
+        <span class="text-[11px] text-amber-200/75 mt-1 font-bold">الأهرامات</span>
+      </div>
+
+      <!-- Sphinx Silhouette (Bottom Right) -->
+      <div class="hidden sm:flex flex-col items-center absolute bottom-12 right-10 md:right-24 float-2 opacity-85">
+        <div class="silhouette-badge p-3 rounded-2xl">
+          <svg class="w-20 h-14 text-amber-300" viewBox="0 0 120 75" fill="currentColor">
+            <path d="M18 62 L24 44 L44 44 L46 28 Q52 16 62 20 L68 28 L68 42 L96 42 Q104 42 104 52 L104 62 Z"/>
+            <rect x="14" y="60" width="94" height="7" rx="3" fill="#a87917"/>
+          </svg>
+        </div>
+        <span class="text-[11px] text-amber-200/75 mt-1 font-bold">أبو الهول</span>
+      </div>
+
+      <!-- Cairo Tower Silhouette (Top Left) -->
+      <div class="hidden sm:flex flex-col items-center absolute top-16 left-10 md:left-20 float-3 opacity-85">
+        <div class="silhouette-badge p-3 rounded-2xl">
+          <svg class="w-16 h-16 text-amber-300" viewBox="0 0 64 80" fill="currentColor">
+            <line x1="32" y1="4" x2="32" y2="16" stroke="currentColor" stroke-width="3"/>
+            <path d="M18 20 Q32 28 46 20 L43 14 Q32 18 21 14 Z"/>
+            <path d="M23 22 L41 22 L45 72 L19 72 Z" opacity="0.9"/>
+            <path d="M23 34 L41 44 M41 34 L23 44 M21 50 L43 60 M43 50 L21 60" stroke="#0b1e38" stroke-width="2"/>
+          </svg>
+        </div>
+        <span class="text-[11px] text-amber-200/75 mt-1 font-bold">برج القاهرة</span>
+      </div>
+
+      <!-- Karnak Obelisk & Columns Silhouette (Bottom Left) -->
+      <div class="hidden sm:flex flex-col items-center absolute bottom-12 left-8 md:left-20 float-4 opacity-85">
+        <div class="silhouette-badge p-3 rounded-2xl">
+          <svg class="w-20 h-14 text-amber-300" viewBox="0 0 110 75" fill="currentColor">
+            <polygon points="55,6 49,18 61,18"/>
+            <polygon points="49,18 61,18 64,68 46,68"/>
+            <rect x="18" y="30" width="12" height="38"/>
+            <rect x="33" y="30" width="10" height="38" opacity="0.8"/>
+            <rect x="67" y="30" width="10" height="38" opacity="0.8"/>
+            <rect x="80" y="30" width="12" height="38"/>
+            <rect x="14" y="24" width="32" height="6" rx="2"/>
+            <rect x="64" y="24" width="32" height="6" rx="2"/>
+          </svg>
+        </div>
+        <span class="text-[11px] text-amber-200/75 mt-1 font-bold">معبد الكرنك</span>
+      </div>
+
+      <!-- Qaitbay Citadel Silhouette (Bottom Center Subtle) -->
+      <div class="hidden lg:flex flex-col items-center absolute bottom-6 left-1/2 -translate-x-1/2 float-5 opacity-45">
+        <svg class="w-28 h-12 text-amber-300" viewBox="0 0 140 60" fill="currentColor">
+          <rect x="20" y="28" width="100" height="28"/>
+          <rect x="46" y="12" width="48" height="20"/>
+          <path d="M20 28 v-8 h10 v8 h10 v-8 h10 v8 h10 v-8 h10 v8 h10 v-8 h10 v8 h10 v-8 h10 v8 Z"/>
+          <rect x="62" y="38" width="16" height="18" rx="8" fill="#0b1e38"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Centerpiece Logo & CTA -->
+    <div class="relative z-10 w-full max-w-xl text-center flex flex-col items-center">
+      <!-- Winged Sun Emblem -->
+      <div class="mb-3 flex items-center justify-center gap-3 opacity-90">
+        <svg class="w-12 h-6 text-amber-400" viewBox="0 0 60 24" fill="currentColor">
+          <path d="M58 12 C42 4, 22 2, 2 8 C14 10, 26 12, 36 16 C22 14, 12 14, 4 17 C20 20, 42 18, 58 12Z"/>
+        </svg>
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-amber-700 shadow-[0_0_20px_rgba(244,196,48,0.6)] border border-amber-100"></div>
+        <svg class="w-12 h-6 text-amber-400 scale-x-[-1]" viewBox="0 0 60 24" fill="currentColor">
+          <path d="M58 12 C42 4, 22 2, 2 8 C14 10, 26 12, 36 16 C22 14, 12 14, 4 17 C20 20, 42 18, 58 12Z"/>
+        </svg>
+      </div>
+
+      <h1 class="font-logo gold-text text-4xl sm:text-6xl font-black tracking-wider leading-tight mb-1" dir="ltr">
+        SHICO PUZZLE
+      </h1>
+
+      <div class="flex items-center gap-3 mb-5">
+        <span class="h-[2px] w-10 bg-gradient-to-r from-transparent to-amber-400"></span>
+        <p class="text-xl sm:text-2xl font-extrabold text-amber-200 tracking-wide">
+          أعرف بلدك
+        </p>
+        <span class="h-[2px] w-10 bg-gradient-to-l from-transparent to-amber-400"></span>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-300 max-w-md mb-7 leading-relaxed">
+        ركّب قطع البازل لتكتشف أشهر معالم مصر السياحية والأثرية، وتعرّف على أسرارها ومعلوماتها التاريخية في كل مرحلة.
+      </p>
+
+      <!-- Difficulty Selector -->
+      <div class="gold-card rounded-2xl p-2 flex items-center gap-2 mb-7 w-full max-w-sm">
+        <button data-grid="3" class="diff-btn flex-1 py-2.5 px-3 rounded-xl text-sm font-bold transition-all cursor-pointer btn-gold">
+          سهل 3×3
+        </button>
+        <button data-grid="4" class="diff-btn flex-1 py-2.5 px-3 rounded-xl text-sm font-bold transition-all cursor-pointer text-amber-100 hover:bg-white/10">
+          متوسط 4×4
+        </button>
+        <button data-grid="5" class="diff-btn flex-1 py-2.5 px-3 rounded-xl text-sm font-bold transition-all cursor-pointer text-amber-100 hover:bg-white/10">
+          صعب 5×5
+        </button>
+      </div>
+
+      <!-- Primary & Secondary Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="start-game-btn"
+          class="btn-gold text-xl sm:text-2xl px-10 py-4 rounded-2xl flex items-center gap-3 cursor-pointer">
+          <span>ابدأ اللعبة</span>
+          <svg class="w-6 h-6 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </button>
+        <button id="open-stages-btn"
+          class="btn-glass text-lg font-bold px-7 py-4 rounded-2xl flex items-center gap-2 cursor-pointer">
+          <span>🗺️</span>
+          <span>اختر المرحلة</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================
+       2. GAMEPLAY SCREEN (25% / 75%)
+       ============================ -->
+  <section id="game-screen" class="hidden min-h-screen flex-col lg:flex-row">
+    <div class="egypt-trim fixed top-0 left-0 right-0 z-40"></div>
+
+    <!-- RIGHT SIDEBAR (25% Info Panel) -->
+    <aside class="w-full lg:w-[27%] xl:w-[25%] pt-7 pb-5 px-5 gold-card border-l border-amber-400/30 flex flex-col justify-between z-10">
+      <div>
+        <!-- Mini Brand Header -->
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-amber-400/20">
+          <div>
+            <h2 class="font-logo gold-text text-lg font-black tracking-wider" dir="ltr">SHICO PUZZLE</h2>
+            <p class="text-xs text-amber-200/80 font-semibold">أعرف بلدك</p>
+          </div>
+          <span id="stage-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35">
+            1 / 6
+          </span>
+        </div>
+
+        <!-- Landmark Title & Governorate -->
+        <div class="mb-3">
+          <div class="inline-flex items-center gap-1.5 text-xs text-amber-300 mb-1">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+            </svg>
+            <span id="landmark-location">الجيزة</span>
+          </div>
+          <h3 id="landmark-name" class="text-xl font-extrabold text-white leading-snug">
+            أهرامات الجيزة وأبو الهول
+          </h3>
+        </div>
+
+        <!-- Historical Info Card -->
+        <div class="rounded-xl bg-black/25 border border-amber-400/25 p-3.5 mb-4">
+          <h4 class="text-xs font-bold text-amber-300 mb-1.5 flex items-center gap-1.5">
+            <span>📜</span> معلومة عن المكان
+          </h4>
+          <p id="landmark-info" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+          <div class="rounded-xl bg-white/5 border border-white/10 p-2">
+            <div class="text-[11px] text-slate-400">القطع</div>
+            <div id="stat-progress" class="text-sm font-extrabold text-amber-300">0 / 9</div>
+          </div>
+          <div class="rounded-xl bg-white/5 border border-white/10 p-2">
+            <div class="text-[11px] text-slate-400">الوقت</div>
+            <div id="stat-timer" class="text-sm font-extrabold text-white" dir="ltr">00:00</div>
+          </div>
+          <div class="rounded-xl bg-white/5 border border-white/10 p-2">
+            <div class="text-[11px] text-slate-400">الحركات</div>
+            <div id="stat-moves" class="text-sm font-extrabold text-amber-200">0</div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-amber-400/25 mb-5">
+          <div id="progress-bar" class="h-full bg-gradient-to-l from-amber-300 via-amber-400 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-col gap-2.5 pt-1">
+        <button id="hint-btn" class="btn-gold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+          <span>💡</span>
+          <span>تلميح</span>
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="restart-btn" class="btn-glass py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
+            <span>🔄</span>
+            <span>إعادة</span>
+          </button>
+          <button id="back-menu-btn" class="btn-glass py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
+            <span>🏠</span>
+            <span>القائمة</span>
+          </button>
+        </div>
+        <label class="btn-glass py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer text-amber-200/90">
+          <span>📷</span>
+          <span>رفع صورة</span>
+          <input id="custom-photo-input" type="file" accept="image/*" class="hidden" />
+        </label>
+      </div>
+    </aside>
+
+    <!-- LEFT MAIN AREA (75% Puzzle Board) -->
+    <section class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 lg:p-10 relative">
+      <div class="mb-4 text-center flex flex-col items-center gap-2">
+        <span class="inline-flex items-center gap-2 text-xs sm:text-sm text-amber-100/90 bg-black/30 px-4 py-1.5 rounded-full border border-amber-400/25">
+          <span>اسحب وأفلت القطع لتبديلها، أو اضغط على قطعتين لتبديل مكانهما</span>
+        </span>
+        <span id="fallback-badge" class="hidden text-xs px-3 py-1 rounded-full bg-amber-900/60 border border-amber-400/40 text-amber-200">
+          تم استخدام الصورة التوضيحية المدمجة لضمان استمرار اللعب
+        </span>
+      </div>
+
+      <!-- Puzzle Grid -->
+      <div id="puzzle-grid" class="puzzle-grid">
+        <div id="hint-overlay"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================
+       3. STAGE SELECTION MODAL
+       ============================ -->
+  <div id="stages-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="gold-card rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden relative">
+      <div class="egypt-trim absolute top-0 left-0 right-0"></div>
+      <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-amber-400/20">
+        <div>
+          <h2 class="text-2xl font-black gold-text">اختر المرحلة</h2>
+          <p class="text-xs text-slate-300 mt-0.5">أكمل كل مرحلة لفتح المعلم التالي وحفظ أفضل وقت لك</p>
+        </div>
+        <button id="close-stages-btn" class="btn-glass w-10 h-10 rounded-full flex items-center justify-center text-lg cursor-pointer">✕</button>
+      </div>
+      <div id="stages-grid" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       4. VICTORY MODAL (With Auto-Advance Countdown)
+       ============================ -->
+  <div id="victory-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="gold-card rounded-3xl max-w-md w-full p-6 text-center relative overflow-hidden">
+      <div class="egypt-trim absolute top-0 left-0 right-0"></div>
+      <div id="victory-emoji" class="text-4xl mb-1">🎉</div>
+      <h3 id="victory-heading" class="text-2xl font-black gold-text mb-1">أحسنت!</h3>
+      <p id="victory-landmark" class="text-sm font-bold text-amber-200 mb-3"></p>
+
+      <div class="mb-3 rounded-xl overflow-hidden border border-amber-400/45 shadow-lg bg-slate-900">
+        <img id="victory-photo" src="" alt="المعلم المكتمل" class="w-full h-36 object-cover" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mb-3">
+        <div class="rounded-xl bg-white/5 border border-amber-400/25 p-2">
+          <div class="text-[11px] text-slate-400">الوقت المستغرق</div>
+          <div id="victory-time" class="text-base font-extrabold text-white" dir="ltr">00:00</div>
+        </div>
+        <div class="rounded-xl bg-white/5 border border-amber-400/25 p-2">
+          <div class="text-[11px] text-slate-400">عدد الحركات</div>
+          <div id="victory-moves" class="text-base font-extrabold text-amber-300">0</div>
+        </div>
+      </div>
+
+      <!-- Extra Info Box -->
+      <div class="rounded-xl bg-amber-400/10 border border-amber-400/35 p-3 text-right mb-4">
+        <div class="text-xs font-extrabold text-amber-300 mb-1">✨ معلومة إضافية</div>
+        <p id="victory-extra-info" class="text-sm text-amber-50 leading-relaxed"></p>
+      </div>
+
+      <!-- Auto-Advance Countdown Banner -->
+      <div id="countdown-banner" class="mb-3 py-2 px-3 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs sm:text-sm font-bold">
+        الانتقال للمستوى التالي خلال <span id="countdown-num" class="text-amber-300 font-black text-base">4</span>...
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col gap-2">
+        <button id="next-stage-now-btn" class="btn-gold py-3 rounded-xl text-base cursor-pointer">
+          المستوى التالي الآن ←
+        </button>
+        <button id="pause-countdown-btn" class="btn-glass py-2.5 rounded-xl text-sm font-bold cursor-pointer">
+          ⏸ توقف لقراءة المعلومة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================
+      // ★ قسم التعديل السهل (Easy Customization Section) ★
+      // 1) لوضع موسيقى خلفية خاصة بك: ضع رابط أو اسم ملف الصوت هنا
+      //    مثال: const CUSTOM_MUSIC_URL = "music.mp3";
+      //    إذا تركته فارغاً "" ستعمل نغمة شرقية هادئة مدمجة تلقائياً.
+      // =====================================================
+   const CUSTOM_MUSIC_URL = "music.mp3";
+      // =====================================================
+      // 2) دالة مساعدة لتوليد صور SVG احتياطية مضمونة العمل
+      // =====================================================
+      function makeSvgDataUrl(svgString) {
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgString.trim());
+      }
+
+      // =====================================================
+      // 3) قائمة المراحل (STAGES) — عدّل أو أضف أي معلم هنا
+      // =====================================================
+      const STAGES = [
+        {
+          id: 1,
+          name: "أهرامات الجيزة وأبو الهول",
+          location: "محافظة الجيزة",
+          info: "تُعد أهرامات الجيزة (خوفو، خفرع، ومنقرع) من عجائب الدنيا السبع القديمة الباقية حتى اليوم، وبُنيت منذ أكثر من 4500 عام كمقابر ملكية مهيبة يحرسها تمثال أبو الهول العظيم.",
+          extraInfo: "هرم خوفو كان أطول مبنى من صنع الإنسان في العالم لمدة تزيد عن 3800 عام، ويتكون من حوالي 2.3 مليون كتلة حجرية!",
+          image: "IMAGES/Giza_pyramids.jpg",
+          fallback: makeSvgDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+              <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b3b6f"/><stop offset="55%" stop-color="#e09f3e"/><stop offset="100%" stop-color="#f4d06f"/></linearGradient></defs>
+              <rect width="800" height="600" fill="url(#g1)"/>
+              <circle cx="620" cy="145" r="58" fill="#fff3b0" opacity="0.9"/>
+              <polygon points="90,440 280,150 470,440" fill="#d4a359"/><polygon points="280,150 470,440 280,440" fill="#9c6b2f"/>
+              <polygon points="340,440 500,200 660,440" fill="#e2b46a"/><polygon points="500,200 660,440 500,440" fill="#a87635"/>
+              <polygon points="530,440 650,285 770,440" fill="#c99349"/><polygon points="650,285 770,440 650,440" fill="#8f6127"/>
+              <path d="M0 430 Q260 400 540 440 T800 420 L800 600 L0 600 Z" fill="#c68b3e"/>
+              <text x="400" y="555" text-anchor="middle" fill="#fff8e1" font-family="Arial, sans-serif" font-size="30" font-weight="bold">أهرامات الجيزة وأبو الهول</text>
+            </svg>
+          `)
+        },
+        {
+          id: 2,
+          name: "برج القاهرة",
+          location: "محافظة القاهرة",
+          info: "يقع برج القاهرة في قلب جزيرة الزمالك ويبلغ ارتفاعه 187 متراً، وقد صُمم على شكل زهرة اللوتس الفرعونية ليُطل على بانوراما ساحرة لنهر النيل والقاهرة الكبرى.",
+          extraInfo: "يضم برج القاهرة مطعماً دوّاراً في قمته يدور ببطء دورة كاملة كل حوالي 70 دقيقة لتستمتع بمشاهدة القاهرة من جميع الاتجاهات!",
+          image: "IMAGES/Cairo_Tower.jpg",
+          fallback: makeSvgDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+              <defs><linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b1530"/><stop offset="55%" stop-color="#2c3e6b"/><stop offset="100%" stop-color="#c97b63"/></linearGradient></defs>
+              <rect width="800" height="600" fill="url(#c1)"/>
+              <path d="M620 90 A36 36 0 1 0 650 148 A28 28 0 1 1 620 90 Z" fill="#ffe899"/>
+              <g transform="translate(340, 60)">
+                <line x1="60" y1="0" x2="60" y2="55" stroke="#f4c430" stroke-width="4"/><circle cx="60" cy="0" r="6" fill="#ff5e5e"/>
+                <path d="M22 80 Q60 112 98 80 L92 55 Q60 72 28 55 Z" fill="#f4c430"/>
+                <path d="M32 82 L88 82 L94 315 L26 315 Z" fill="#d9c29c"/><path d="M60 82 L88 82 L94 315 L60 315 Z" fill="#bfa378"/>
+                <path d="M30 110 L90 150 M90 110 L30 150 M28 170 L92 210 M92 170 L28 210 M27 230 L93 270 M93 230 L27 270" stroke="#7d6644" stroke-width="2.5" opacity="0.6"/>
+              </g>
+              <rect x="0" y="375" width="800" height="225" fill="#133a5e"/>
+              <text x="400" y="555" text-anchor="middle" fill="#fff8e1" font-family="Arial, sans-serif" font-size="30" font-weight="bold">برج القاهرة</text>
+            </svg>
+          `)
+        },
+        {
+          id: 3,
+          name: "معبد الكرنك",
+          location: "محافظة الأقصر",
+          info: "يُعتبر معبد الكرنك أكبر مجمع ديني أثري في العالم، ويشتهر بصالة الأعمدة الكبرى التي تضم 134 عموداً ضخماً منقوشة بالهيروغليفية، وبمسلاته الذهبية الشاهقة.",
+          extraInfo: "تضم مدينة الأقصر وحدها ما يقرب من ثلث آثار العالم، وتُعد جولات المناطيد الهوائية فوق معابدها فجراً من أجمل التجارب السياحية!",
+          image: "IMAGES/Karnak_temple.jpg",
+          fallback: makeSvgDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+              <defs><linearGradient id="k1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e4e79"/><stop offset="55%" stop-color="#5ca4a9"/><stop offset="100%" stop-color="#f7d794"/></linearGradient></defs>
+              <rect width="800" height="600" fill="url(#k1)"/><rect x="0" y="450" width="800" height="150" fill="#d9ad73"/>
+              <g transform="translate(365, 95)"><polygon points="35,0 16,38 54,38" fill="#f4c430"/><polygon points="16,38 54,38 62,360 8,360" fill="#e5c171"/><polygon points="35,38 54,38 62,360 35,360" fill="#b89040"/></g>
+              <rect x="110" y="210" width="52" height="240" fill="#d1a666"/><rect x="200" y="210" width="52" height="240" fill="#c49554"/>
+              <rect x="548" y="210" width="52" height="240" fill="#c49554"/><rect x="638" y="210" width="52" height="240" fill="#d1a666"/>
+              <rect x="90" y="185" width="180" height="28" rx="4" fill="#e0b97b"/><rect x="530" y="185" width="180" height="28" rx="4" fill="#e0b97b"/>
+              <text x="400" y="555" text-anchor="middle" fill="#3a240e" font-family="Arial, sans-serif" font-size="30" font-weight="bold">معبد الكرنك - الأقصر</text>
+            </svg>
+          `)
+        },
+        {
+          id: 4,
+          name: "معبد أبو سمبل",
+          location: "محافظة أسوان",
+          info: "يضم معبد أبو سمبل أربعة تماثيل ضخمة للملك رمسيس الثاني منحوتة في قلب الجبل، ويُعد تحفة معمارية وفلكية فريدة من نوعها في جنوب مصر.",
+          extraInfo: "تتعامد الشمس على وجه تمثال رمسيس الثاني داخل قدس الأقداس مرتين في السنة (22 فبراير و22 أكتوبر)، وتم نقله بالكامل لإنقاذه من مياه بحيرة ناصر!",
+          image: "IMAGES/Abu_Simbel.jpg",
+          fallback: makeSvgDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+              <defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d3557"/><stop offset="60%" stop-color="#e76f51"/><stop offset="100%" stop-color="#f4a261"/></linearGradient></defs>
+              <rect width="800" height="600" fill="url(#a1)"/>
+              <path d="M40 480 L110 140 L690 140 L760 480 Z" fill="#b87b44"/>
+              <rect x="360" y="310" width="80" height="170" fill="#2e1a0c"/>
+              <rect x="145" y="215" width="85" height="265" rx="18" fill="#d19a5e"/><rect x="255" y="215" width="85" height="265" rx="18" fill="#c78d50"/>
+              <rect x="460" y="215" width="85" height="265" rx="18" fill="#c78d50"/><rect x="570" y="215" width="85" height="265" rx="18" fill="#d19a5e"/>
+              <rect x="0" y="480" width="800" height="120" fill="#8f5a2b"/>
+              <text x="400" y="555" text-anchor="middle" fill="#fff8e1" font-family="Arial, sans-serif" font-size="30" font-weight="bold">معبد أبو سمبل - أسوان</text>
+            </svg>
+          `)
+        },
+        {
+          id: 5,
+          name: "قلعة قايتباي",
+          location: "محافظة الإسكندرية",
+          info: "شُيّدت قلعة قايتباي عام 1477م في عهد السلطان الأشرف قايتباي على نفس موقع منارة الإسكندرية القديمة، لتكون حصناً دفاعياً منيعاً يطل مباشرة على البحر المتوسط.",
+          extraInfo: "تم بناء القلعة باستخدام بعض الأحجار المتبقية من منارة الإسكندرية القديمة، التي كانت واحدة من عجائب الدنيا السبع!",
+          image: "IMAGES/sightseeing_Qaitbay.jpg",
+          fallback: makeSvgDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+              <defs><linearGradient id="q1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0077b6"/><stop offset="55%" stop-color="#90e0ef"/><stop offset="100%" stop-color="#caf0f8"/></linearGradient></defs>
+              <rect width="800" height="600" fill="url(#q1)"/><rect x="0" y="400" width="800" height="200" fill="#023e8a"/>
+              <rect x="190" y="240" width="420" height="170" fill="#e6cfa8"/><rect x="310" y="140" width="180" height="110" fill="#dec090"/>
+              <path d="M180 240 h440 v-22 h-30 v22 h-30 v-22 h-30 v22 h-30 v-22 h-30 v22 h-30 v-22 h-30 v22 h-30 v-22 h-30 v22 h-30 v-22 h-30 v22 h-30 v-22 h-30 v22 h-30 v-22 h-20 Z" fill="#cbb082"/>
+              <rect x="375" y="330" width="50" height="80" rx="22" fill="#4a3723"/>
+              <text x="400" y="555" text-anchor="middle" fill="#fff8e1" font-family="Arial, sans-serif" font-size="30" font-weight="bold">قلعة قايتباي - الإسكندرية</text>
+            </svg>
+          `)
+        },
+        {
+          id: 6,
+          name: "مسجد محمد علي",
+          location: "محافظة القاهرة",
+          info: "يقع مسجد محمد علي داخل قلعة صلاح الدين الأيوبي، ويُعرف باسم 'مسجد المرمر' لكثرة استخدام الرخام الألبستر في جدرانه، ويتميز بمئذنتيه الرشيقتين وقبابه المهيبة.",
+          extraInfo: "يحتوي المسجد على ساعة نحاسية شهيرة أهداها ملك فرنسا لويس فيليب إلى محمد علي باشا مقابل المسلة المصرية الموجودة حالياً في ميدان الكونكورد بباريس!",
+          image: "IMAGES/mohamed_ali_mosque.jpg",
+          fallback: makeSvgDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+              <defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#14213d"/><stop offset="60%" stop-color="#457b9d"/><stop offset="100%" stop-color="#f1faee"/></linearGradient></defs>
+              <rect width="800" height="600" fill="url(#m1)"/><rect x="0" y="445" width="800" height="155" fill="#9c7e54"/>
+              <rect x="210" y="300" width="380" height="150" fill="#e5d5b7"/>
+              <path d="M270 300 Q400 130 530 300 Z" fill="#b8c0c8"/><path d="M220 300 Q265 215 310 300 Z" fill="#cfd6dc"/><path d="M490 300 Q535 215 580 300 Z" fill="#cfd6dc"/>
+              <rect x="175" y="130" width="22" height="320" fill="#e5d5b7"/><polygon points="172,130 186,65 200,130" fill="#8d99ae"/>
+              <rect x="603" y="130" width="22" height="320" fill="#e5d5b7"/><polygon points="600,130 614,65 628,130" fill="#8d99ae"/>
+              <text x="400" y="555" text-anchor="middle" fill="#fff8e1" font-family="Arial, sans-serif" font-size="30" font-weight="bold">مسجد محمد علي - القاهرة</text>
+            </svg>
+          `)
+        }
+      ];
+
+      // =====================================================
+      // 4. AUDIO ENGINE: SFX + CUSTOM OR BUILT-IN ORIENTAL MUSIC
+      // =====================================================
+      let soundEnabled = true;
+      let audioCtx = null;
+      let customAudioEl = null;
+      let ambientTimer = null;
+      let musicStarted = false;
+      let noteStep = 0;
+
+      // Hijaz / Oriental-inspired calm ambient scale (Hz)
+      const ORIENTAL_NOTES = [293.66, 311.13, 369.99, 392.00, 440.00, 392.00, 369.99, 311.13];
+
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type, volume, delay) {
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume || 0.12, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.03);
+        } catch (e) {}
+      }
+
+      const SoundFX = {
+        click: function () { playTone(440, 0.07, 'triangle', 0.08, 0); },
+        swap: function () { playTone(520, 0.09, 'sine', 0.09, 0); },
+        snap: function () {
+          playTone(660, 0.11, 'sine', 0.11, 0);
+          playTone(880, 0.15, 'triangle', 0.09, 0.06);
+        },
+        hint: function () { playTone(587.33, 0.22, 'sine', 0.08, 0); },
+        victory: function () {
+          playTone(523.25, 0.18, 'triangle', 0.12, 0.00);
+          playTone(659.25, 0.18, 'triangle', 0.12, 0.12);
+          playTone(783.99, 0.20, 'triangle', 0.12, 0.24);
+          playTone(1046.5, 0.45, 'sine', 0.14, 0.36);
+        }
+      };
+
+      function startBackgroundMusic() {
+        if (musicStarted || !soundEnabled) return;
+        musicStarted = true;
+
+        try {
+          if (CUSTOM_MUSIC_URL && CUSTOM_MUSIC_URL.trim() !== "") {
+            if (!customAudioEl) {
+              customAudioEl = new Audio(CUSTOM_MUSIC_URL.trim());
+              customAudioEl.loop = true;
+              customAudioEl.volume = 0.35;
+            }
+            customAudioEl.play().catch(function () {});
+          } else {
+            if (ambientTimer) clearInterval(ambientTimer);
+            ambientTimer = setInterval(function () {
+              if (!soundEnabled) return;
+              const freq = ORIENTAL_NOTES[noteStep % ORIENTAL_NOTES.length];
+              playTone(freq, 1.4, 'sine', 0.032, 0);
+              if (noteStep % 4 === 0) {
+                playTone(freq / 2, 2.2, 'triangle', 0.02, 0.05);
+              }
+              noteStep++;
+            }, 950);
+          }
+        } catch (e) {}
+      }
+
+      function pauseBackgroundMusic() {
+        try {
+          if (customAudioEl) customAudioEl.pause();
+          if (ambientTimer) {
+            clearInterval(ambientTimer);
+            ambientTimer = null;
+          }
+          musicStarted = false;
+        } catch (e) {}
+      }
+
+      // =====================================================
+      // 5. SAFE LOCALSTORAGE PROGRESS SYSTEM
+      // =====================================================
+      const STORAGE_KEY = 'shico_puzzle_stages_v3';
+
+      function loadProgress() {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            const raw = window.localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed.unlockedCount === 'number' && parsed.best) {
+                return parsed;
+              }
+            }
+          }
+        } catch (e) {}
+        return { unlockedCount: 1, best: {} };
+      }
+
+      function saveProgress(data) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          }
+        } catch (e) {}
+      }
+
+      let progress = loadProgress();
+
+      // =====================================================
+      // 6. GAME STATE & DOM REFERENCES
+      // =====================================================
+      let gridSize = 3;
+      let currentStageIndex = 0;
+      let activeImageUrl = null;
+      let boardState = [];
+      let selectedSlot = null;
+      let draggedSlot = null;
+      let moves = 0;
+      let seconds = 0;
+      let timerInterval = null;
+      let isSolved = false;
+      let hintTimeout = null;
+      let countdownInterval = null;
+      let countdownSeconds = 4;
+
+      const menuScreen = document.getElementById('menu-screen');
+      const gameScreen = document.getElementById('game-screen');
+      const stagesModal = document.getElementById('stages-modal');
+      const victoryModal = document.getElementById('victory-modal');
+      const puzzleGrid = document.getElementById('puzzle-grid');
+      const hintOverlay = document.getElementById('hint-overlay');
+      const fallbackBadge = document.getElementById('fallback-badge');
+      const countdownBanner = document.getElementById('countdown-banner');
+      const countdownNum = document.getElementById('countdown-num');
+      const pauseCountdownBtn = document.getElementById('pause-countdown-btn');
+
+      // =====================================================
+      // 7. NAVIGATION & CONTROLS
+      // =====================================================
+      function showScreen(name) {
+        stopCountdown();
+        victoryModal.classList.add('hidden');
+        stagesModal.classList.add('hidden');
+
+        if (name === 'menu') {
+          stopTimer();
+          gameScreen.classList.add('hidden');
+          gameScreen.classList.remove('flex');
+          menuScreen.classList.remove('hidden');
+        } else if (name === 'game') {
+          menuScreen.classList.add('hidden');
+          gameScreen.classList.remove('hidden');
+          gameScreen.classList.add('flex');
+        }
+      }
+
+      document.getElementById('sound-toggle').addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+        document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+        if (soundEnabled) {
+          SoundFX.click();
+          startBackgroundMusic();
+        } else {
+          pauseBackgroundMusic();
+        }
+      });
+
+      document.querySelectorAll('.diff-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          SoundFX.click();
+          gridSize = parseInt(btn.dataset.grid, 10) || 3;
+          document.querySelectorAll('.diff-btn').forEach(function (b) {
+            b.classList.remove('btn-gold');
+            b.classList.add('text-amber-100', 'hover:bg-white/10');
+          });
+          btn.classList.add('btn-gold');
+          btn.classList.remove('text-amber-100', 'hover:bg-white/10');
+        });
+      });
+
+      document.getElementById('start-game-btn').addEventListener('click', function () {
+        SoundFX.click();
+        startBackgroundMusic();
+        currentStageIndex = Math.max(0, Math.min(progress.unlockedCount - 1, STAGES.length - 1));
+        activeImageUrl = null;
+        showScreen('game');
+        loadStage(currentStageIndex);
+      });
+
+      document.getElementById('open-stages-btn').addEventListener('click', function () {
+        SoundFX.click();
+        renderStagesModal();
+        stagesModal.classList.remove('hidden');
+      });
+
+      document.getElementById('close-stages-btn').addEventListener('click', function () {
+        SoundFX.click();
+        stagesModal.classList.add('hidden');
+      });
+
+      document.getElementById('back-menu-btn').addEventListener('click', function () {
+        SoundFX.click();
+        showScreen('menu');
+      });
+
+      document.getElementById('restart-btn').addEventListener('click', function () {
+        SoundFX.click();
+        loadStage(currentStageIndex);
+      });
+
+      document.getElementById('hint-btn').addEventListener('click', function () {
+        if (isSolved) return;
+        SoundFX.hint();
+        hintOverlay.classList.add('visible');
+        clearTimeout(hintTimeout);
+        hintTimeout = setTimeout(function () {
+          hintOverlay.classList.remove('visible');
+        }, 1800);
+      });
+
+      document.getElementById('custom-photo-input').addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          activeImageUrl = ev.target.result;
+          fallbackBadge.classList.add('hidden');
+          SoundFX.snap();
+          loadStage(currentStageIndex);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Victory modal buttons
+      document.getElementById('next-stage-now-btn').addEventListener('click', function () {
+        SoundFX.click();
+        advanceToNextStage();
+      });
+
+      pauseCountdownBtn.addEventListener('click', function () {
+        SoundFX.click();
+        if (countdownInterval) {
+          stopCountdown();
+          countdownBanner.textContent = 'تم إيقاف الانتقال التلقائي — اقرأ المعلومة براحتك ✨';
+          pauseCountdownBtn.textContent = '↩ العودة للقائمة الرئيسية';
+        } else {
+          showScreen('menu');
+        }
+      });
+
+      // =====================================================
+      // 8. STAGE SELECTION MODAL
+      // =====================================================
+      function renderStagesModal() {
+        const grid = document.getElementById('stages-grid');
+        grid.innerHTML = '';
+
+        STAGES.forEach(function (st, idx) {
+          const isUnlocked = idx < progress.unlockedCount;
+          const best = progress.best[st.id];
+
+          const card = document.createElement('div');
+          card.className = 'stage-card gold-card rounded-2xl overflow-hidden flex flex-col ' + (isUnlocked ? 'unlocked' : 'locked');
+
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'relative h-36 w-full overflow-hidden bg-slate-900';
+
+          const img = document.createElement('img');
+          img.className = 'w-full h-full object-cover';
+          img.alt = st.name;
+          img.onerror = function () {
+            img.onerror = null;
+            img.src = st.fallback;
+          };
+          img.src = st.image;
+          imgWrap.appendChild(img);
+
+          const badge = document.createElement('div');
+          badge.className = 'absolute top-2 right-2 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-black/70 text-amber-300 border border-amber-400/40';
+          badge.textContent = 'المرحلة ' + st.id;
+          imgWrap.appendChild(badge);
+
+          if (!isUnlocked) {
+            const lock = document.createElement('div');
+            lock.className = 'absolute inset-0 bg-black/60 flex items-center justify-center text-3xl';
+            lock.textContent = '🔒';
+            imgWrap.appendChild(lock);
+          }
+
+          if (best) {
+            const done = document.createElement('div');
+            done.className = 'absolute bottom-2 left-2 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-900/85 text-emerald-200 border border-emerald-400/40';
+            done.textContent = '✓ مكتملة';
+            imgWrap.appendChild(done);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'p-3.5 flex-1 flex flex-col justify-between';
+          body.innerHTML =
+            '<div>' +
+              '<div class="text-xs text-amber-300/90 mb-0.5">📍 ' + st.location + '</div>' +
+              '<h3 class="text-sm font-extrabold text-white">' + st.name + '</h3>' +
+            '</div>' +
+            '<div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300">' +
+              (best
+                ? '<span>⏱ ' + formatTime(best.time) + '</span><span>🔁 ' + best.moves + ' حركة</span>'
+                : '<span>' + (isUnlocked ? 'جاهز للعب' : 'مغلقة') + '</span>') +
+            '</div>';
+
+          card.appendChild(imgWrap);
+          card.appendChild(body);
+
+          if (isUnlocked) {
+            card.addEventListener('click', function () {
+              SoundFX.click();
+              startBackgroundMusic();
+              currentStageIndex = idx;
+              activeImageUrl = null;
+              stagesModal.classList.add('hidden');
+              showScreen('game');
+              loadStage(currentStageIndex);
+            });
+          }
+
+          grid.appendChild(card);
+        });
+      }
+
+      // =====================================================
+      // 9. TIMER & COUNTDOWN HELPERS
+      // =====================================================
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function startTimer() {
+        stopTimer();
+        seconds = 0;
+        document.getElementById('stat-timer').textContent = '00:00';
+        timerInterval = setInterval(function () {
+          seconds++;
+          document.getElementById('stat-timer').textContent = formatTime(seconds);
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function stopCountdown() {
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+      }
+
+      function startAutoAdvanceCountdown() {
+        stopCountdown();
+        countdownSeconds = 4;
+        countdownBanner.innerHTML = 'الانتقال للمستوى التالي خلال <span id="countdown-num" class="text-amber-300 font-black text-base">' + countdownSeconds + '</span>...';
+        pauseCountdownBtn.textContent = '⏸ توقف لقراءة المعلومة';
+
+        countdownInterval = setInterval(function () {
+          countdownSeconds--;
+          const numEl = document.getElementById('countdown-num');
+          if (countdownSeconds <= 0) {
+            stopCountdown();
+            advanceToNextStage();
+          } else if (numEl) {
+            numEl.textContent = String(countdownSeconds);
+          }
+        }, 1000);
+      }
+
+      function advanceToNextStage() {
+        stopCountdown();
+        victoryModal.classList.add('hidden');
+        activeImageUrl = null;
+        if (currentStageIndex < STAGES.length - 1) {
+          currentStageIndex++;
+        } else {
+          currentStageIndex = 0;
+        }
+        loadStage(currentStageIndex);
+      }
+
+      // =====================================================
+      // 10. PUZZLE LOGIC & RENDERING (CSS Slicing + Fallback)
+      // =====================================================
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        if (a.every(function (v, idx) { return v === idx; }) && a.length > 1) {
+          const t = a[0]; a[0] = a[1]; a[1] = t;
+        }
+        return a;
+      }
+
+      function applyImageToBoard(url) {
+        hintOverlay.style.backgroundImage = 'url("' + url + '")';
+        Array.from(puzzleGrid.children).forEach(function (child) {
+          if (child.id !== 'hint-overlay') {
+            child.style.backgroundImage = 'url("' + url + '")';
+          }
+        });
+      }
+
+      function loadStage(index) {
+        const stage = STAGES[index];
+        const initialUrl = activeImageUrl || stage.image;
+        isSolved = false;
+        moves = 0;
+        selectedSlot = null;
+        fallbackBadge.classList.add('hidden');
+
+        document.getElementById('stage-badge').textContent = (index + 1) + ' / ' + STAGES.length;
+        document.getElementById('landmark-location').textContent = stage.location;
+        document.getElementById('landmark-name').textContent = stage.name;
+        document.getElementById('landmark-info').textContent = stage.info;
+        document.getElementById('stat-moves').textContent = '0';
+
+        puzzleGrid.style.gridTemplateColumns = 'repeat(' + gridSize + ', 1fr)';
+        puzzleGrid.style.gridTemplateRows = 'repeat(' + gridSize + ', 1fr)';
+
+        const total = gridSize * gridSize;
+        boardState = shuffleArray(Array.from({ length: total }, function (_, i) { return i; }));
+
+        hintOverlay.classList.remove('visible');
+        renderBoard([], initialUrl);
+        updateProgress();
+        startTimer();
+
+        if (!activeImageUrl) {
+          const probe = new Image();
+          probe.onerror = function () {
+            if (currentStageIndex === index && !activeImageUrl) {
+              activeImageUrl = stage.fallback;
+              fallbackBadge.classList.remove('hidden');
+              applyImageToBoard(stage.fallback);
+            }
+          };
+          probe.src = initialUrl;
+        }
+      }
+
+      function renderBoard(animatedSlots, forceUrl) {
+        const stage = STAGES[currentStageIndex];
+        const currentUrl = forceUrl || activeImageUrl || stage.image;
+
+        Array.from(puzzleGrid.children).forEach(function (child) {
+          if (child.id !== 'hint-overlay') child.remove();
+        });
+
+        hintOverlay.style.backgroundImage = 'url("' + currentUrl + '")';
+
+        boardState.forEach(function (pieceIndex, slotIndex) {
+          const tile = document.createElement('div');
+          tile.className = 'puzzle-tile';
+          tile.draggable = !isSolved;
+
+          const pRow = Math.floor(pieceIndex / gridSize);
+          const pCol = pieceIndex % gridSize;
+          tile.style.backgroundImage = 'url("' + currentUrl + '")';
+          tile.style.backgroundSize = (gridSize * 100) + '% ' + (gridSize * 100) + '%';
+          const posX = gridSize > 1 ? (pCol / (gridSize - 1)) * 100 : 0;
+          const posY = gridSize > 1 ? (pRow / (gridSize - 1)) * 100 : 0;
+          tile.style.backgroundPosition = posX + '% ' + posY + '%';
+
+          if (pieceIndex === slotIndex) {
+            tile.classList.add('correct');
+            const r = Math.floor(slotIndex / gridSize);
+            const c = slotIndex % gridSize;
+            // Visually merge with any adjacent neighbor that is also in its correct slot
+            if (r > 0 && boardState[slotIndex - gridSize] === slotIndex - gridSize) {
+              tile.classList.add('merge-top');
+            }
+            if (r < gridSize - 1 && boardState[slotIndex + gridSize] === slotIndex + gridSize) {
+              tile.classList.add('merge-bottom');
+            }
+            if (c > 0 && boardState[slotIndex - 1] === slotIndex - 1) {
+              tile.classList.add('merge-left');
+            }
+            if (c < gridSize - 1 && boardState[slotIndex + 1] === slotIndex + 1) {
+              tile.classList.add('merge-right');
+            }
+          }
+          if (animatedSlots && animatedSlots.indexOf(slotIndex) !== -1) tile.classList.add('just-correct');
+          if (selectedSlot === slotIndex) tile.classList.add('selected');
+
+          // Click-to-Swap
+          tile.addEventListener('click', function () {
+            handleTileClick(slotIndex);
+          });
+
+          // Drag & Drop
+          tile.addEventListener('dragstart', function (e) {
+            if (isSolved) { e.preventDefault(); return; }
+            draggedSlot = slotIndex;
+            tile.classList.add('selected');
+            if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+          });
+          tile.addEventListener('dragend', function () {
+            tile.classList.remove('selected');
+            draggedSlot = null;
+          });
+          tile.addEventListener('dragover', function (e) {
+            if (isSolved) return;
+            e.preventDefault();
+            tile.classList.add('drag-over');
+          });
+          tile.addEventListener('dragleave', function () {
+            tile.classList.remove('drag-over');
+          });
+          tile.addEventListener('drop', function (e) {
+            if (isSolved) return;
+            e.preventDefault();
+            tile.classList.remove('drag-over');
+            if (draggedSlot !== null && draggedSlot !== slotIndex) {
+              swapSlots(draggedSlot, slotIndex);
+            }
+          });
+
+          puzzleGrid.appendChild(tile);
+        });
+      }
+
+      function handleTileClick(slotIndex) {
+        if (isSolved) return;
+        if (selectedSlot === null) {
+          selectedSlot = slotIndex;
+          SoundFX.click();
+          renderBoard();
+        } else if (selectedSlot === slotIndex) {
+          selectedSlot = null;
+          renderBoard();
+        } else {
+          const first = selectedSlot;
+          selectedSlot = null;
+          swapSlots(first, slotIndex);
+        }
+      }
+
+      function swapSlots(a, b) {
+        if (isSolved || a === b) return;
+        const tmp = boardState[a];
+        boardState[a] = boardState[b];
+        boardState[b] = tmp;
+
+        moves++;
+        document.getElementById('stat-moves').textContent = String(moves);
+
+        const newlyCorrect = [];
+        if (boardState[a] === a) newlyCorrect.push(a);
+        if (boardState[b] === b) newlyCorrect.push(b);
+
+        if (newlyCorrect.length > 0) {
+          SoundFX.snap();
+        } else {
+          SoundFX.swap();
+        }
+
+        renderBoard(newlyCorrect);
+        updateProgress();
+        checkVictory();
+      }
+
+      function updateProgress() {
+        const total = gridSize * gridSize;
+        const correctCount = boardState.reduce(function (acc, piece, slot) {
+          return acc + (piece === slot ? 1 : 0);
+        }, 0);
+        document.getElementById('stat-progress').textContent = correctCount + ' / ' + total;
+        document.getElementById('progress-bar').style.width = ((correctCount / total) * 100) + '%';
+      }
+
+      function checkVictory() {
+        const won = boardState.every(function (piece, slot) { return piece === slot; });
+        if (!won) return;
+
+        isSolved = true;
+        stopTimer();
+        SoundFX.victory();
+        launchConfetti();
+
+        const stage = STAGES[currentStageIndex];
+        const finalUrl = activeImageUrl || stage.image;
+
+        if (currentStageIndex + 1 >= progress.unlockedCount && currentStageIndex + 1 < STAGES.length) {
+          progress.unlockedCount = currentStageIndex + 2;
+        }
+        const prevBest = progress.best[stage.id];
+        if (!prevBest || seconds < prevBest.time || (seconds === prevBest.time && moves < prevBest.moves)) {
+          progress.best[stage.id] = { time: seconds, moves: moves };
+        }
+        saveProgress(progress);
+
+        const isFinal = currentStageIndex === STAGES.length - 1;
+        document.getElementById('victory-emoji').textContent = isFinal ? '🏆' : '🎉';
+        document.getElementById('victory-heading').textContent = isFinal ? 'أحسنت! أتممت جميع المراحل' : 'أحسنت!';
+        document.getElementById('victory-landmark').textContent = stage.name + ' — ' + stage.location;
+
+        const vImg = document.getElementById('victory-photo');
+        vImg.onerror = function () {
+          vImg.onerror = null;
+          vImg.src = stage.fallback;
+        };
+        vImg.src = finalUrl;
+
+        document.getElementById('victory-time').textContent = formatTime(seconds);
+        document.getElementById('victory-moves').textContent = String(moves);
+        document.getElementById('victory-extra-info').textContent = stage.extraInfo;
+        document.getElementById('next-stage-now-btn').textContent = isFinal ? 'إعادة الجولة من البداية ↺' : 'المستوى التالي الآن ←';
+
+        setTimeout(function () {
+          victoryModal.classList.remove('hidden');
+          startAutoAdvanceCountdown();
+        }, 250);
+      }
+
+      // =====================================================
+      // 11. GOLDEN CONFETTI CELEBRATION
+      // =====================================================
+      function launchConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const colors = ['#f4c430', '#ffd700', '#fff3c4', '#38bdf8', '#f97316', '#4ade80'];
+        const particles = Array.from({ length: 100 }, function () {
+          return {
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * 180,
+            size: 5 + Math.random() * 7,
+            speedY: 2.5 + Math.random() * 4,
+            speedX: (Math.random() - 0.5) * 3,
+            rot: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 10,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          };
+        });
+
+        let frames = 0;
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          particles.forEach(function (p) {
+            p.y += p.speedY;
+            p.x += p.speedX;
+            p.rot += p.rotSpeed;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          });
+          frames++;
+          if (frames < 160) {
+            requestAnimationFrame(animate);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        animate();
+      }
+
+      // Initialize cleanly on load
+      showScreen('menu');
+    })();
+  </script>
+</body>
+</html>
